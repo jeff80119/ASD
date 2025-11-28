@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的互動網站</title>
+
+  <!-- Google 字體（可不放，但放了會比較好看） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --primary: #4f46e5;
+      --primary-soft: rgba(79, 70, 229, 0.2);
+      --accent: #22d3ee;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0,0,0,0.45);
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 6px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent), var(--primary));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      margin-top: 10px;
+    }
+
+    /* Hero 區塊 */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: 36px 20px 32px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15,23,42,0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+      letter-spacing: 0.03em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(79, 70, 229, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.75);
+      color: var(--muted);
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(15,23,42,1);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at left, rgba(34, 211, 238, 0.3), rgba(15,23,42,0.9));
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.24), transparent),
+                  radial-gradient(circle at bottom right, rgba(79, 70, 229, 0.3), transparent),
+                  var(--bg-soft);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .hero-card-sub {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-bubbles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.7rem;
+    }
+
+    .hero-bubble {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(148,163,184,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-status {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+    }
+
+    /* 區塊通用樣式 */
+    section {
+      padding: 10px 20px 40px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* 特色卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, rgba(148,163,184,0.1), transparent),
+                  var(--card);
+      border-radius: var(--radius);
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 12px 35px rgba(15,23,42,0.75);
+      transform-origin: center;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) translateZ(0);
+      box-shadow: 0 20px 45px rgba(15,23,42,0.9);
+      border-color: rgba(129,140,248,0.9);
+      background: radial-gradient(circle at top, rgba(79,70,229,0.25), transparent), var(--card);
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top left, var(--accent), var(--primary));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.6);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* 作品集 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.4);
+      cursor: pointer;
+      background: #020617;
+      box-shadow: 0 15px 40px rgba(15,23,42,0.9);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 55px rgba(15,23,42,1);
+      border-color: rgba(34,211,238,0.9);
+    }
+
+    .project-img {
+      height: 120px;
+      background: radial-gradient(circle at top, rgba(34,211,238,0.3), rgba(15,23,42,1));
+    }
+
+    .project-body {
+      padding: 10px 12px 12px;
+    }
+
+    .project-title {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* 聯絡區 */
+    .contact-card {
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,0.4);
+      padding: 16px 16px 18px;
+      background: radial-gradient(circle at top left, rgba(34,211,238,0.25), transparent),
+                  rgba(15,23,42,0.94);
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .contact-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-email {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .contact-email span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.96);
+      color: var(--text);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34,211,238,0.6);
+      background: rgba(15,23,42,1);
+    }
+
+    textarea.input {
+      resize: vertical;
+      min-height: 70px;
+      max-height: 150px;
+    }
+
+    footer {
+      padding: 24px 20px 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* 滾動 reveal 動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(4px);
+      transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* RWD 手機版 */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 22px;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .features-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none; /* 簡化：先不做手機選單 */
+      }
+
+      .container {
+        padding-inline: 14px;
+      }
+
+      section {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>MY INTERACTIVE SITE</span>
+      </div>
+      <nav class="nav-links">
+        <a data-scroll="#about">關於</a>
+        <a data-scroll="#features">特色</a>
+        <a data-scroll="#projects">作品</a>
+        <a data-scroll="#contact">聯絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          ✨ 即時互動 & 動畫效果
+        </div>
+        <h1 class="hero-title">
+          打造 <span>漂亮的互動網站</span><br/>從這一頁開始。
+        </h1>
+        <p class="hero-subtitle">
+          使用純 HTML / CSS / JavaScript 就能完成的單頁網站範本。
+          你可以把這個範本改成自己的作品集、服務介紹或是個人首頁。
+        </p>
+        <div class="hero-tags">
+          <div class="tag-pill">RWD 手機版</div>
+          <div class="tag-pill">滑動淡入動畫</div>
+          <div class="tag-pill">互動式卡片</div>
+          <div class="tag-pill">平滑捲動</div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" data-scroll="#projects">
+            看作品區
+          </button>
+          <button class="btn-ghost" data-scroll="#contact">
+            聯絡我
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal">
+        <h3 class="hero-card-title">這個範本你可以拿來做什麼？</h3>
+        <p class="hero-card-sub">以下是幾個可以直接套用的用途：</p>
+        <div class="hero-bubbles">
+          <div class="hero-bubble">🧑‍💻 個人開發者作品集</div>
+          <div class="hero-bubble">🏪 小店 / 工作室介紹</div>
+          <div class="hero-bubble">📘 線上課程 Landing Page</div>
+          <div class="hero-bubble">📝 技術 Blog 首頁</div>
+        </div>
+        <div class="hero-status">
+          <span class="status-dot"></span>
+          <span>狀態：可以直接修改成你的網站</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 關於 -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">關於這個網站</h2>
+      <p class="section-desc">
+        這是一個示範用的互動式單頁網站，重點放在「好看的排版」以及「不複雜但有感的互動」。
+        你可以從這個範本開始，慢慢改成符合你風格的版本。
+      </p>
+    </section>
+
+    <!-- 特色 -->
+    <section id="features" class="reveal">
+      <h2 class="section-title">設計重點</h2>
+      <p class="section-desc">
+        幾個關鍵元素讓網站看起來比較有質感：
+      </p>
+
+      <div class="features-grid">
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">一致的配色</h3>
+          <p class="card-text">
+            使用類似 Tailwind 的深色配色，搭配一個主色（藍紫）與一個點綴色（藍綠），讓整體風格一致。
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3 class="card-title">響應式排版</h3>
+          <p class="card-text">
+            透過 CSS Grid / Flex 與 media query，在手機上自動變成單欄排版，保持可讀性。
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✨</div>
+          <h3 class="card-title">滑動動畫</h3>
+          <p class="card-text">
+            使用 IntersectionObserver 在元素進入畫面時淡入，讓使用者滑動時覺得更有生命力。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">作品展示</h2>
+      <p class="section-desc">
+        這裡 demo 三個作品卡片，你可以改成自己的專案截圖與連結。
+      </p>
+
+      <div class="projects-grid">
+        <article class="project">
+          <div class="project-img"></div>
+          <div class="project-body">
+            <h3 class="project-title">互動 Landing Page</h3>
+            <div class="project-tags">
+              <span>#HTML</span><span>#CSS</span><span>#JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-img"></div>
+          <div class="project-body">
+            <h3 class="project-title">作品集網站</h3>
+            <div class="project-tags">
+              <span>#Portfolio</span><span>#RWD</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-img"></div>
+          <div class="project-body">
+            <h3 class="project-title">實驗性 UI</h3>
+            <div class="project-tags">
+              <span>#UI Play</span><span>#Animation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 聯絡 -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">聯絡我</h2>
+      <p class="section-desc">
+        這裡可以放你的 Email、Instagram、或是聯絡表單。
+      </p>
+
+      <div class="contact-card">
+        <div>
+          <p class="contact-hint">
+            實務上你可以把這邊改成實際的聯絡方式，
+            例如：接到 Google Form、Formspree 或後端 API。
+          </p>
+          <div class="contact-email">
+            <span>📧</span>
+            <strong>you@example.com</strong>
+            <span>(可以改成你的 Email)</span>
+          </div>
+          <p class="contact-hint">
+            這個範本的重點是前端互動，後端寄信的部分可以之後再補。
+          </p>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo：這裡可以串後端或第三方服務。');">
+          <input class="input" type="text" placeholder="你的名字" required />
+          <input class="input" type="email" placeholder="你的 Email" required />
+          <textarea class="input" placeholder="想說的話..." required></textarea>
+          <button class="btn-primary" type="submit">
+            送出（示範用）
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> My Interactive Site · 這個頁面是教學用範本，你可以自由修改。
+  </footer>
+
+  <script>
+    // 動態年份
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 導覽列 & 按鈕平滑捲動
+    function smoothScrollTo(targetSelector) {
+      const el = document.querySelector(targetSelector);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 72; // 預留 header 高度
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-scroll]').forEach(elem => {
+      elem.addEventListener('click', () => {
+        const target = elem.getAttribute('data-scroll');
+        smoothScrollTo(target);
+      });
+    });
+
+    // 滾動 reveal 動畫
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
